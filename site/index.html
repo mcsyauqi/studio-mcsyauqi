@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://studio.mcsyauqi.com/gambar/bagikan.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1a16'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='6' fill='none' stroke='%236b93ff' stroke-width='2.4' transform='rotate(-24 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='6' fill='none' stroke='%2331ddb0' stroke-width='3' transform='rotate(24 16 16)'/%3E%3C/svg%3E">
 <link rel="preload" href="font/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="gaya.css?v=3">
+<link rel="stylesheet" href="gaya.css?v=4">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" } }</script>
 </head>
 <body>
@@ -23,12 +23,14 @@
 <section id="tur" data-mode="ideal" data-view="pintu" aria-label="Tur 3D kamar studio">
   <div id="layar"></div>
   <div id="titik"></div>
-  <div id="bingkai" aria-hidden="true"><span>Yang terekam kamera</span></div>
+  <div id="bingkai" aria-hidden="true"><p>Contoh judul video kamu</p><div><i></i><b></b><span>2:14 / 10:08</span></div></div>
   <div id="atas">
     <div class="pilih" role="group" aria-label="Keadaan kamar"><button type="button" data-mode-ke="now" aria-pressed="false">Sekarang</button><button type="button" data-mode-ke="ideal" aria-pressed="true">Setup ideal</button><button type="button" data-mode-ke="total" aria-pressed="false">Rombak total</button></div>
+    <select id="alt" aria-label="Pilih alternatif rombak total" hidden><option value="t1">1. Biru polos, Rp1 juta</option><option value="t2">2. Gelap neon, Rp2,2 juta</option><option value="t3">3. Bata putih, Rp2,9 juta</option><option value="t4">4. Dinding buku, Rp5,6 juta</option><option value="t5">5. Hijau dan kayu, Rp7,9 juta</option></select>
     <div id="lampu" role="group" aria-label="Saklar lampu"></div>
+    <div id="lensa" role="group" aria-label="Lebar gambar webcam"><span>Webcam</span><button type="button" data-zoom="1.5" aria-pressed="true">Diperbesar 1,5x</button><button type="button" data-zoom="1" aria-pressed="false">Apa adanya</button></div>
   </div>
-  <div id="bawah" class="pilih" role="group" aria-label="Sudut pandang"><button type="button" data-lihat="pintu" aria-pressed="true">Pintu</button><button type="button" data-lihat="jendela" aria-pressed="false">Jendela</button><button type="button" data-lihat="kursi" aria-pressed="false">Kursi</button><button type="button" data-lihat="kamera" aria-pressed="false">Kamera</button><button type="button" data-lihat="atas" aria-pressed="false">Dari atas</button></div>
+  <div id="bawah" class="pilih" role="group" aria-label="Sudut pandang"><button type="button" data-lihat="pintu" aria-pressed="true">Pintu</button><button type="button" data-lihat="jendela" aria-pressed="false">Jendela</button><button type="button" data-lihat="kursi" aria-pressed="false">Kursi</button><button type="button" data-lihat="kamera" aria-pressed="false">Hasil video</button><button type="button" data-lihat="atas" aria-pressed="false">Dari atas</button></div>
   <p id="petunjuk">Seret untuk menoleh, klik lantai untuk jalan</p>
   <div id="kartu" hidden><button id="tutup" type="button" aria-label="Tutup">&times;</button><div id="isi-kartu"></div></div>
   <p id="tunggu">Menyiapkan kamar...</p>
@@ -39,9 +41,21 @@
     <h2>Pilih rencananya</h2>
     <div class="dua banding">
       <div><h3>Setup ideal</h3><p>Kamar tetap seperti sekarang, lemari ditutup kain. Biaya sekitar <b>Rp890 ribu</b>.</p><button class="ajak" type="button" data-rencana="ideal">Lihat setup ideal</button></div>
-      <div><h3>Rombak total</h3><p>Lemari, kardus, laci, dan kasur keluar. Latar dibuat permanen. Biaya sekitar <b>Rp7,9 juta</b>.</p><button class="ajak" type="button" data-rencana="total">Lihat rombak total</button></div>
+      <div><h3>Rombak total</h3><p>Kamar dikosongkan dan latar dibuat permanen. Ada 5 alternatif, dari <b>Rp1 juta</b> sampai <b>Rp7,9 juta</b>.</p><button class="ajak" type="button" data-rencana="total">Lihat rombak total</button></div>
     </div>
     <p>Kalau ada niat rombak total, jangan beli kain, batang, dan braket dulu. Ketiganya sekitar Rp510 ribu dan tidak terpakai lagi setelah dirombak.</p>
+  </section>
+  <section id="lima">
+    <h2>5 alternatif rombak total</h2>
+    <p>Gambar di bawah adalah perkiraan hasil video dari webcam di atas monitor, dengan gambar diperbesar 1,5 kali.</p>
+    <div class="lima">
+      <article><img src="gambar/t1.jpg" width="960" height="540" loading="lazy" alt="Perkiraan hasil video alternatif biru polos"><div><h3>1. Biru polos</h3><p class="harga">Rp1 juta</p><p>Paling murah dan paling cepat jadi. Satu dinding dicat, satu lampu, satu pohon.</p><button class="ajak" type="button" data-rencana="t1">Lihat di tur</button></div></article>
+      <article><img src="gambar/t2.jpg" width="960" height="540" loading="lazy" alt="Perkiraan hasil video alternatif gelap neon"><div><h3>2. Gelap neon</h3><p class="harga">Rp2,2 juta</p><p>Untuk konten teknologi atau game. Warna lampunya bisa diganti sesuai tema video.</p><button class="ajak" type="button" data-rencana="t2">Lihat di tur</button></div></article>
+      <article><img src="gambar/t3.jpg" width="960" height="540" loading="lazy" alt="Perkiraan hasil video alternatif bata putih"><div><h3>3. Bata putih</h3><p class="harga">Rp2,9 juta</p><p>Hangat dan terang seperti kafe. Cocok untuk obrolan dan edukasi.</p><button class="ajak" type="button" data-rencana="t3">Lihat di tur</button></div></article>
+      <article><img src="gambar/t4.jpg" width="960" height="540" loading="lazy" alt="Perkiraan hasil video alternatif dinding buku"><div><h3>4. Dinding buku</h3><p class="harga">Rp5,6 juta</p><p>Kesan ahli dan berwibawa. Cocok untuk materi bisnis dan konsultasi.</p><button class="ajak" type="button" data-rencana="t4">Lihat di tur</button></div></article>
+      <article><img src="gambar/t5.jpg" width="960" height="540" loading="lazy" alt="Perkiraan hasil video alternatif hijau dan kayu"><div><h3>5. Hijau dan kayu</h3><p class="harga">Rp7,9 juta</p><p>Paling lengkap dan paling rapi. Semua kabel dan alat tersembunyi.</p><button class="ajak" type="button" data-rencana="t5">Lihat di tur</button></div></article>
+    </div>
+    <p>Harga dicek 24 dan 25 Desember 2026, belum termasuk ongkir, tukang, rol cat, lem, dan kabel. Orang di gambar hanya boneka 3D.</p>
   </section>
   <div data-untuk="ideal">
   <section>
@@ -123,35 +137,122 @@
   </div>
   <div data-untuk="total" hidden>
   <section>
-    <h2>Kamar dikosongkan, lalu disusun dari kamera</h2>
-    <p class="besar">Kamu duduk di tengah, kamera lurus di depan, dan seluruh dinding seberang jadi latar. Lantai bebas dari kaki lampu.</p>
+    <div data-alt="t1"><h2>Alternatif 1: Biru polos</h2><p class="besar">Paling murah dan paling cepat jadi. Satu dinding dicat, satu lampu, satu pohon. Totalnya sekitar <b>Rp1 juta</b>.</p></div>
+    <div data-alt="t2"><h2>Alternatif 2: Gelap neon</h2><p class="besar">Untuk konten teknologi atau game. Warna lampunya bisa diganti sesuai tema video. Totalnya sekitar <b>Rp2,2 juta</b>.</p></div>
+    <div data-alt="t3"><h2>Alternatif 3: Bata putih</h2><p class="besar">Hangat dan terang seperti kafe. Cocok untuk obrolan dan edukasi. Totalnya sekitar <b>Rp2,9 juta</b>.</p></div>
+    <div data-alt="t4"><h2>Alternatif 4: Dinding buku</h2><p class="besar">Kesan ahli dan berwibawa. Cocok untuk materi bisnis dan konsultasi. Totalnya sekitar <b>Rp5,6 juta</b>.</p></div>
+    <div data-alt="t5"><h2>Alternatif 5: Hijau dan kayu</h2><p class="besar">Paling lengkap dan paling rapi. Semua kabel dan alat tersembunyi. Totalnya sekitar <b>Rp7,9 juta</b>.</p></div>
     <div class="dua">
       <figure>
-        <svg viewBox="-14 -34 860 830" role="img" aria-label="Denah rombak total: latar di kiri, kursi di tengah, meja dan kamera di kanan, softbox di pojok jendela, lemari baru di pojok bawah kiri">
+        <svg viewBox="-14 -34 860 830" role="img" aria-label="Denah rombak total: latar di kiri, kursi di tengah, meja dan webcam di kanan, softbox di pojok jendela">
           <rect x="-7" y="-7" width="845" height="760" fill="#161a19" stroke="#c7c7c7" stroke-width="10"/>
           <rect x="386" y="-12" width="395" height="12" fill="#31ddb0"/><text x="583" y="-20" text-anchor="middle">Jendela, tirai blackout</text>
-          <rect x="142" y="45" width="416" height="547" rx="6" fill="#262e2b"/><text x="470" y="574" text-anchor="middle">Karpet</text>
-          <path d="M763 293L92 0V595Z" fill="#6b93ff" opacity=".16"/><path d="M697 180L627 104L330 250L470 400Z" fill="#fff3cf" opacity=".2"/>
-          <rect x="0" y="0" width="7" height="745" fill="#3f7a5c"/><rect x="8" y="7" width="82" height="468" fill="#2b3230"/><path d="M12 7V248" stroke="#c98d55" stroke-width="9"/>
-          <text transform="translate(66 240) rotate(-90)" text-anchor="middle">Lemari rendah</text><rect x="9" y="347" width="46" height="161" fill="#c98d55" opacity=".75"/><text x="102" y="500" class="t">Rak</text><text x="102" y="42" class="t">Panel kayu</text>
-          <rect x="3" y="628" width="315" height="117" fill="#2b3230"/><text x="160" y="693" text-anchor="middle">Lemari tertutup</text>
+<g data-alt="t2 t4 t5"><rect x="142" y="45" width="416" height="547" rx="6" fill="#262e2b"/><text x="470" y="574" text-anchor="middle">Karpet</text></g><g data-alt="t3"><rect x="254" y="85" width="312" height="416" rx="6" fill="#262e2b"/><text x="480" y="484" text-anchor="middle">Karpet</text></g>
+          <path d="M770 293L92 0V610Z" fill="#6b93ff" opacity=".16"/><path d="M697 180L627 104L330 250L470 400Z" fill="#fff3cf" opacity=".2"/>
+          <rect x="0" y="0" width="7" height="745" fill="#6b93ff"/>
+<g data-alt="t1"><circle cx="85" cy="495" r="28" fill="#3f7a5c"/><text x="122" y="502" class="t">Pohon</text><circle cx="157" cy="110" r="13" fill="#ff9d3a"/><text x="178" y="117" class="t">Lampu sorot</text></g><g data-alt="t2"><path d="M13 9V400" stroke="#8fa39b" stroke-width="12"/><text x="30" y="60" class="t">Busa</text><circle cx="43" cy="443" r="13" fill="#c583ff"/><circle cx="43" cy="610" r="13" fill="#c583ff"/><text x="66" y="535" class="t">Lampu neon</text></g><g data-alt="t3"><rect x="8" y="7" width="96" height="312" fill="#2b3230"/><text transform="translate(66 165) rotate(-90)" text-anchor="middle">Lemari rendah</text><circle cx="64" cy="563" r="15" fill="#ff9d3a"/><text x="88" y="570" class="t">Lampu lantai</text></g><g data-alt="t4"><rect x="8" y="9" width="80" height="523" fill="#6b5a40"/><text transform="translate(56 270) rotate(-90)" text-anchor="middle" class="t">Rak buku</text></g><g data-alt="t5"><rect x="8" y="7" width="96" height="468" fill="#2b3230"/><path d="M12 7V248" stroke="#c98d55" stroke-width="9"/><text transform="translate(76 240) rotate(-90)" text-anchor="middle">Lemari rendah</text><text x="114" y="36" class="t">Panel kayu</text><path d="M818 175V696M383 740H513" stroke="#8fa39b" stroke-width="10"/><text x="804" y="600" text-anchor="end">Peredam</text></g><g data-alt="t3 t5"><rect x="9" y="347" width="46" height="161" fill="#c98d55" opacity=".8"/><text x="112" y="470" class="t">Rak</text></g><g data-alt="t4 t5"><rect x="3" y="628" width="315" height="117" fill="#2b3230"/><text x="160" y="693" text-anchor="middle">Lemari tertutup</text><circle cx="183" cy="547" r="13" fill="#ff9d3a"/><text x="204" y="553" class="t">Lampu sorot</text><path d="M735 74H830" stroke="#c7c7c7" stroke-width="6"/></g>
           <rect x="615" y="98" width="213" height="390" fill="#2b3230"/><text x="722" y="440" text-anchor="middle">Meja</text><rect x="784" y="196" width="12" height="193" fill="#c7c7c7"/>
-          <rect x="753" y="280" width="20" height="26" rx="3" fill="#6b93ff"/><text x="742" y="300" text-anchor="end" class="t">Kamera</text>
+          <rect x="770" y="280" width="16" height="26" rx="3" fill="#6b93ff"/><text x="760" y="300" text-anchor="end" class="t">Webcam</text>
           <circle cx="469" cy="293" r="33" fill="#c7c7c7"/><path d="M502 293h24m-9-8l9 8l-9 8" stroke="#c7c7c7" stroke-width="4" fill="none"/><text x="469" y="357" text-anchor="middle" class="t">Kamu</text>
-          <g transform="translate(660 143) rotate(47)"><rect x="-90" y="-9" width="180" height="18" fill="#fff3cf"/></g><path d="M735 74H830" stroke="#c7c7c7" stroke-width="6"/><circle cx="735" cy="74" r="12" fill="#c7c7c7"/><text x="818" y="48" text-anchor="end" class="t">Softbox</text>
-          <circle cx="183" cy="547" r="13" fill="#ff9d3a"/><text x="204" y="553" class="t">Lampu sorot</text>
-          <path d="M826 137V605M370 740H526" stroke="#8fa39b" stroke-width="10"/><text x="814" y="560" text-anchor="end">Peredam</text>
+          <g transform="translate(660 143) rotate(47)"><rect x="-90" y="-9" width="180" height="18" fill="#fff3cf"/></g><circle cx="735" cy="74" r="12" fill="#c7c7c7"/><text x="818" y="48" text-anchor="end" class="t">Softbox</text>
           <path d="M584 751H818" stroke="#161a19" stroke-width="12"/><text x="701" y="735" text-anchor="middle">Pintu</text>
         </svg>
-        <figcaption>Area biru adalah yang terlihat kamera. Pintu tetap bisa dibuka penuh.</figcaption>
+        <figcaption>Area biru adalah yang terlihat webcam setelah diperbesar. Pintu tetap bisa dibuka penuh.</figcaption>
       </figure>
       <dl>
-        <dt>Softbox pindah ke pojok jendela</dt><dd>Dipasang di lengan dinding, sekitar 2 m dari lantai, menyorot wajah dari serong. Tidak ada kaki lampu yang menghalangi pintu.</dd>
-        <dt>Dinding pintu dibiarkan terang</dt><dd>Cahaya memantul dari situ ke sisi wajah yang gelap, jadi papan putih tidak diperlukan.</dd>
-        <dt>LED menerangi latar</dt><dd>Satu garis tegak di tepi panel kayu, satu di belakang lemari rendah, dan satu di bawah tiap rak.</dd>
-        <dt>Lampu hangat dari belakang</dt><dd>Lampu sorot plafon mengenai rambut dan bahu supaya badan tidak menyatu dengan latar.</dd>
+        <dt>Softbox pindah ke pojok jendela</dt><dd>Menyorot wajah dari serong, sekitar 2 m dari lantai. <span data-alt="t1 t2 t3">Memakai tiang yang sekarang, kakinya dirapatkan di belakang meja.</span><span data-alt="t4 t5">Dipasang di lengan dinding, jadi lantai bebas kaki lampu.</span></dd>
+        <dt>Dinding pintu dibiarkan terang</dt><dd>Cahaya memantul dari situ ke sisi wajah yang gelap.</dd>
+        <dt data-alt="t1">Lampu sorot kecil di lantai</dt><dd data-alt="t1">Menyorot dinding biru dari bawah, jadi latar tidak rata gelap.</dd>
+        <dt data-alt="t1">Pohon di satu sisi</dt><dd data-alt="t1">Memberi kedalaman tanpa perlu rak atau pajangan.</dd>
+        <dt data-alt="t2">Dua lampu berdiri dan hexagon</dt><dd data-alt="t2">Jadi sumber warna di belakangmu. Ganti warnanya lewat remot.</dd>
+        <dt data-alt="t2">Busa di dinding latar</dt><dd data-alt="t2">Sekaligus jadi pola latar dan mengurangi gema.</dd>
+        <dt data-alt="t3">Lampu lantai dan lampu meja</dt><dd data-alt="t3">Cahaya hangatnya membuat tekstur bata terlihat.</dd>
+        <dt data-alt="t3">Lemari rendah</dt><dd data-alt="t3">Tempat kabel dan alat rekam, tertutup supaya latar rapi.</dd>
+        <dt data-alt="t4">LED di atas rak buku</dt><dd data-alt="t4">Menyinari dinding di atas rak supaya latar tidak terasa berat.</dd>
+        <dt data-alt="t4">Lampu sorot plafon</dt><dd data-alt="t4">Mengenai rambut dan bahu supaya badan terpisah dari latar.</dd>
+        <dt data-alt="t5">LED menerangi latar</dt><dd data-alt="t5">Satu garis di tepi panel kayu, satu di belakang lemari rendah, dan satu di bawah tiap rak.</dd>
+        <dt data-alt="t5">Lampu hangat dari belakang</dt><dd data-alt="t5">Lampu sorot plafon mengenai rambut dan bahu supaya badan tidak menyatu dengan latar.</dd>
       </dl>
     </div>
+  </section>
+
+  <section>
+    <h2>Yang perlu dibeli</h2>
+    <p>Tiap tombol membuka satu produk yang sudah dipilih. Harga tirai, karpet, dan beberapa lampu sudah dipotong voucher, jadi bisa berubah.</p>
+    <div data-alt="t1"><div class="gulir"><table class="lima-tabel">
+      <thead><tr><th>Barang</th><th>Yang dipilih saat pesan</th><th>Harga</th><th>Jumlah</th><th>Tautan</th></tr></thead>
+      <tbody>
+        <tr><td>Tirai gulung blackout</td><td>Lebar 175, tinggi 150 cm. Tulis kode warna YM65-01 (putih) di catatan. Ukur dulu jendelanya. Rating 4,9.</td><td>Rp465.550</td><td>Rp465.550</td><td><a href="https://shopee.co.id/product/639185423/41923739796">Lihat tirai</a></td></tr>
+        <tr><td>Cat biru tua</td><td>Nippon Paint warna Ebony Blue, pilih Vinilex 5 kg. Dicampur setelah dipesan, jadi tidak bisa ditukar. Rating 4,9.</td><td>Rp279.000</td><td>Rp279.000</td><td><a href="https://shopee.co.id/product/349565746/17621004335">Lihat cat</a></td></tr>
+        <tr><td>Lampu sorot kecil</td><td>Pilih 10W RGB, warnanya diatur lewat remot. Kabelnya belum ada colokan, jadi siapkan steker. Rating 4,8.</td><td>Rp70.000</td><td>Rp70.000</td><td><a href="https://shopee.co.id/product/29578263/1286136854">Lihat lampu</a></td></tr>
+        <tr><td>Pohon tiruan 1,4 m</td><td>Pilih Pot plastik 1,4m. Rating 4,9.</td><td>Rp195.000</td><td>Rp195.000</td><td><a href="https://shopee.co.id/product/4313778/5780806340">Lihat pohon</a></td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Total alternatif 1</td><td colspan="2">Rp1.009.550</td></tr></tfoot>
+    </table></div></div>
+    <div data-alt="t2"><div class="gulir"><table class="lima-tabel">
+      <thead><tr><th>Barang</th><th>Yang dipilih saat pesan</th><th>Harga</th><th>Jumlah</th><th>Tautan</th></tr></thead>
+      <tbody>
+        <tr><td>Tirai gulung blackout</td><td>Lebar 175, tinggi 150 cm. Tulis kode warna YM65-01 (putih) di catatan. Ukur dulu jendelanya. Rating 4,9.</td><td>Rp465.550</td><td>Rp465.550</td><td><a href="https://shopee.co.id/product/639185423/41923739796">Lihat tirai</a></td></tr>
+        <tr><td>Cat abu kehitaman</td><td>Nippon Paint warna Crater Black, pilih Vinilex 5 kg. Dicampur setelah dipesan, jadi tidak bisa ditukar. Rating 5,0.</td><td>Rp255.000</td><td>Rp255.000</td><td><a href="https://shopee.co.id/product/349565746/16723034117">Lihat cat</a></td></tr>
+        <tr><td>Busa peredam suara</td><td>Model kotak 50 x 50 x 5 cm, warna hitam, beli 12. Rating 5,0, baru 95 terjual.</td><td>12 x Rp40.000</td><td>Rp480.000</td><td><a href="https://shopee.co.id/product/463225739/15566105824">Lihat busa</a></td></tr>
+        <tr><td>Lampu berdiri RGB</td><td>Pilih 120cm RGB 1PC, beli 2. Warna diatur lewat remot atau HP. Rating 4,9.</td><td>2 x Rp154.230</td><td>Rp308.460</td><td><a href="https://shopee.co.id/product/1560356429/50455378315">Lihat lampu</a></td></tr>
+        <tr><td>Lampu hexagon</td><td>Pilih 3 Pcs, Remote TchScren. Rating 4,8, stok tinggal 19.</td><td>Rp201.900</td><td>Rp201.900</td><td><a href="https://shopee.co.id/product/3002893/23820081894">Lihat lampu</a></td></tr>
+        <tr><td>Karpet besar</td><td>Tren-D-rugs 160 x 210 cm, warna Black Gel Back. Rating 4,9.</td><td>Rp440.300</td><td>Rp440.300</td><td><a href="https://shopee.co.id/product/27749508/21603450040">Lihat karpet</a></td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Total alternatif 2</td><td colspan="2">Rp2.151.210</td></tr></tfoot>
+    </table></div></div>
+    <div data-alt="t3"><div class="gulir"><table class="lima-tabel">
+      <thead><tr><th>Barang</th><th>Yang dipilih saat pesan</th><th>Harga</th><th>Jumlah</th><th>Tautan</th></tr></thead>
+      <tbody>
+        <tr><td>Tirai gulung blackout</td><td>Lebar 175, tinggi 150 cm. Tulis kode warna YM65-01 (putih) di catatan. Ukur dulu jendelanya. Rating 4,9.</td><td>Rp465.550</td><td>Rp465.550</td><td><a href="https://shopee.co.id/product/639185423/41923739796">Lihat tirai</a></td></tr>
+        <tr><td>Wallpaper bata putih</td><td>Paus Biru, pilih Putih 10 Lembar, beli 2 paket. Ukuran 70 x 77 cm per lembar, tinggal tempel. Rating 4,8.</td><td>2 x Rp83.998</td><td>Rp167.996</td><td><a href="https://shopee.co.id/product/521149963/20395561007">Lihat bata</a></td></tr>
+        <tr><td>Rak dinding</td><td>Warna Natural OAK, 60 x 20 x 4 cm, beli 2. Sudah termasuk siku dan sekrup. Rating 4,8.</td><td>2 x Rp120.000</td><td>Rp240.000</td><td><a href="https://shopee.co.id/product/847796180/20840056652">Lihat rak</a></td></tr>
+        <tr><td>Lemari rendah 120 cm</td><td>Warna Coklat pintu putih, 120 x 40 x 70 cm 3 pintu. Dibuat setelah dipesan. Rating 5,0, baru 32 terjual.</td><td>Rp1.425.000</td><td>Rp1.425.000</td><td><a href="https://shopee.co.id/product/849320671/43528825431">Lihat lemari</a></td></tr>
+        <tr><td>Lampu lantai</td><td>Pilih HITAM+BOHLAM 12W, tinggi sekitar 160 cm. Minta bohlam warna hangat. Rating 4,9.</td><td>Rp205.000</td><td>Rp205.000</td><td><a href="https://shopee.co.id/product/264302742/42271824812">Lihat lampu</a></td></tr>
+        <tr><td>Lampu meja IKEA BARLAST</td><td>Putih, tinggi 31 cm. Siapkan bohlam warna hangat. Rating 4,9.</td><td>Rp71.578</td><td>Rp71.578</td><td><a href="https://shopee.co.id/product/1561682121/42006674627">Lihat lampu</a></td></tr>
+        <tr><td>Tanaman tiruan Selma</td><td>Sudah dengan pot putih, sekitar 28 cm. Rating 4,9.</td><td>Rp108.900</td><td>Rp108.900</td><td><a href="https://shopee.co.id/product/272588101/55407986969">Lihat tanaman</a></td></tr>
+        <tr><td>Karpet</td><td>Tren-D-rugs 120 x 160 cm, warna Dark Grey. Rating 4,9.</td><td>Rp237.400</td><td>Rp237.400</td><td><a href="https://shopee.co.id/product/27749508/15089015531">Lihat karpet</a></td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Total alternatif 3</td><td colspan="2">Rp2.921.424</td></tr></tfoot>
+    </table></div></div>
+    <div data-alt="t4"><div class="gulir"><table class="lima-tabel">
+      <thead><tr><th>Barang</th><th>Yang dipilih saat pesan</th><th>Harga</th><th>Jumlah</th><th>Tautan</th></tr></thead>
+      <tbody>
+        <tr><td>Tirai gulung blackout</td><td>Lebar 175, tinggi 150 cm. Tulis kode warna YM65-01 (putih) di catatan. Ukur dulu jendelanya. Rating 4,9.</td><td>Rp465.550</td><td>Rp465.550</td><td><a href="https://shopee.co.id/product/639185423/41923739796">Lihat tirai</a></td></tr>
+        <tr><td>Cat abu krem</td><td>Nippon Paint warna Stonewalk, pilih Vinilex 5 kg. Dicampur setelah dipesan, jadi tidak bisa ditukar. Rating 5,0.</td><td>Rp244.000</td><td>Rp244.000</td><td><a href="https://shopee.co.id/product/349565746/23959717722">Lihat cat</a></td></tr>
+        <tr><td>Rak buku 5 susun</td><td>Warna SONOMA, 40 x 30 x 150 cm, beli 5 dan jajarkan. Dirakit sendiri, lalu ikat ke dinding. Rating 4,8.</td><td>5 x Rp211.460</td><td>Rp1.057.300</td><td><a href="https://shopee.co.id/product/24644018/24553854354">Lihat rak buku</a></td></tr>
+        <tr><td>Lampu LED strip</td><td>Pilih 5M. Warna diatur lewat remot, sudah termasuk adaptor. Rating 4,6.</td><td>Rp95.000</td><td>Rp95.000</td><td><a href="https://shopee.co.id/product/296908851/14843308652">Lihat LED</a></td></tr>
+        <tr><td>Rumah aluminium LED</td><td>Pilih 2010B-1m. Pembelian minimal 3. Cocokkan lebarnya dengan LED lewat chat penjual. Rating 4,9.</td><td>3 x Rp36.900</td><td>Rp110.700</td><td><a href="https://shopee.co.id/product/1931043097/51218455468">Lihat rumah LED</a></td></tr>
+        <tr><td>Lampu meja IKEA BARLAST</td><td>Putih, tinggi 31 cm. Siapkan bohlam warna hangat. Rating 4,9.</td><td>Rp71.578</td><td>Rp71.578</td><td><a href="https://shopee.co.id/product/1561682121/42006674627">Lihat lampu</a></td></tr>
+        <tr><td>Tanaman tiruan Selma</td><td>Sudah dengan pot putih, sekitar 28 cm. Rating 4,9.</td><td>Rp108.900</td><td>Rp108.900</td><td><a href="https://shopee.co.id/product/272588101/55407986969">Lihat tanaman</a></td></tr>
+        <tr><td>Lemari tertutup 3 pintu</td><td>Informa Kiev, 120 x 45 x 180 cm, putih. Dijual di ruparupa.</td><td>Rp2.599.000</td><td>Rp2.599.000</td><td><a href="https://www.ruparupa.com/p/informa-kiev-lemari-pakaian-metal-3-pintu-120x45x180-cm-putih.html">Lihat lemari</a></td></tr>
+        <tr><td>Lampu sorot plafon</td><td>Pilih 7W Hitam dan Cahaya Hangat 3500K. Rating 4,9.</td><td>Rp74.000</td><td>Rp74.000</td><td><a href="https://shopee.co.id/product/1364064821/44156792923">Lihat lampu</a></td></tr>
+        <tr><td>Lengan dinding untuk softbox</td><td>Selens WB-S180, hitam, 1,8 m. Tanyakan panjang terpendek dan beban maksimalnya dulu. Rating 4,8.</td><td>Rp336.200</td><td>Rp336.200</td><td><a href="https://shopee.co.id/product/1730525490/48857785113">Lihat lengan</a></td></tr>
+        <tr><td>Karpet besar</td><td>Tren-D-rugs 160 x 210 cm, warna Dark Grey Gel Back. Rating 4,9.</td><td>Rp440.300</td><td>Rp440.300</td><td><a href="https://shopee.co.id/product/27749508/21603450040">Lihat karpet</a></td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Total alternatif 4</td><td colspan="2">Rp5.602.528</td></tr></tfoot>
+    </table></div></div>
+    <div data-alt="t5"><div class="gulir"><table class="lima-tabel">
+      <thead><tr><th>Barang</th><th>Yang dipilih saat pesan</th><th>Harga</th><th>Jumlah</th><th>Tautan</th></tr></thead>
+      <tbody>
+        <tr><td>Tirai gulung blackout</td><td>Lebar 175, tinggi 150 cm. Tulis kode warna YM65-01 (putih) di catatan. Ukur dulu jendelanya. Rating 4,9.</td><td>Rp465.550</td><td>Rp465.550</td><td><a href="https://shopee.co.id/product/639185423/41923739796">Lihat tirai</a></td></tr>
+        <tr><td>Cat hijau tua</td><td>Nippon Paint warna Great Seascape, pilih Vinilex Pro 4 kg. Dicampur setelah dipesan, jadi tidak bisa ditukar. Rating 4,9.</td><td>Rp201.000</td><td>Rp201.000</td><td><a href="https://shopee.co.id/product/349565746/20157932104">Lihat cat</a></td></tr>
+        <tr><td>Panel kisi kayu</td><td>Kode 002 (Klasik), cokelat. Lebar 16 cm, panjang 2,9 m, beli 6 lalu dipotong. Rating 4,9.</td><td>6 x Rp70.604</td><td>Rp423.624</td><td><a href="https://shopee.co.id/product/1336875149/27025992010">Lihat panel</a></td></tr>
+        <tr><td>Lampu LED strip</td><td>Pilih 5M. Warna diatur lewat remot, sudah termasuk adaptor. Rating 4,6.</td><td>Rp95.000</td><td>Rp95.000</td><td><a href="https://shopee.co.id/product/296908851/14843308652">Lihat LED</a></td></tr>
+        <tr><td>Rumah aluminium LED</td><td>Pilih 2010B-1m. Pembelian minimal 3. Cocokkan lebarnya dengan LED lewat chat penjual. Rating 4,9.</td><td>5 x Rp36.900</td><td>Rp184.500</td><td><a href="https://shopee.co.id/product/1931043097/51218455468">Lihat rumah LED</a></td></tr>
+        <tr><td>Rak dinding</td><td>Warna Natural OAK, 60 x 20 x 4 cm, beli 2. Sudah termasuk siku dan sekrup. Rating 4,8.</td><td>2 x Rp120.000</td><td>Rp240.000</td><td><a href="https://shopee.co.id/product/847796180/20840056652">Lihat rak</a></td></tr>
+        <tr><td>Lemari rendah 180 cm</td><td>Warna Coklat pintu putih, 180 x 40 x 70 cm 4 pintu. Dibuat setelah dipesan. Rating 5,0, baru 32 terjual.</td><td>Rp2.042.500</td><td>Rp2.042.500</td><td><a href="https://shopee.co.id/product/849320671/43528825431">Lihat lemari</a></td></tr>
+        <tr><td>Lampu meja IKEA BARLAST</td><td>Putih, tinggi 31 cm. Siapkan bohlam warna hangat. Rating 4,9.</td><td>Rp71.578</td><td>Rp71.578</td><td><a href="https://shopee.co.id/product/1561682121/42006674627">Lihat lampu</a></td></tr>
+        <tr><td>Tanaman tiruan Selma</td><td>Sudah dengan pot putih, sekitar 28 cm. Rating 4,9.</td><td>Rp108.900</td><td>Rp108.900</td><td><a href="https://shopee.co.id/product/272588101/55407986969">Lihat tanaman</a></td></tr>
+        <tr><td>Lemari tertutup 3 pintu</td><td>Informa Kiev, 120 x 45 x 180 cm, putih. Dijual di ruparupa.</td><td>Rp2.599.000</td><td>Rp2.599.000</td><td><a href="https://www.ruparupa.com/p/informa-kiev-lemari-pakaian-metal-3-pintu-120x45x180-cm-putih.html">Lihat lemari</a></td></tr>
+        <tr><td>Lampu sorot plafon</td><td>Pilih 7W Hitam dan Cahaya Hangat 3500K. Rating 4,9.</td><td>Rp74.000</td><td>Rp74.000</td><td><a href="https://shopee.co.id/product/1364064821/44156792923">Lihat lampu</a></td></tr>
+        <tr><td>Lengan dinding untuk softbox</td><td>Selens WB-S180, hitam, 1,8 m. Tanyakan panjang terpendek dan beban maksimalnya dulu. Rating 4,8.</td><td>Rp336.200</td><td>Rp336.200</td><td><a href="https://shopee.co.id/product/1730525490/48857785113">Lihat lengan</a></td></tr>
+        <tr><td>Busa peredam suara</td><td>Model kotak 50 x 50 x 5 cm, warna hitam, beli 12. Rating 5,0, baru 95 terjual.</td><td>12 x Rp40.000</td><td>Rp480.000</td><td><a href="https://shopee.co.id/product/463225739/15566105824">Lihat busa</a></td></tr>
+        <tr><td>Lengan mikrofon jepit</td><td>Pilih KX035. Dijepit di meja sisi pintu. Rating 4,9.</td><td>Rp118.500</td><td>Rp118.500</td><td><a href="https://shopee.co.id/product/1396514752/26521101565">Lihat lengan</a></td></tr>
+        <tr><td>Karpet besar</td><td>Tren-D-rugs 160 x 210 cm, warna Dark Grey Gel Back. Rating 4,9.</td><td>Rp440.300</td><td>Rp440.300</td><td><a href="https://shopee.co.id/product/27749508/21603450040">Lihat karpet</a></td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Total alternatif 5</td><td colspan="2">Rp7.880.652</td></tr></tfoot>
+    </table></div></div>
   </section>
 
   <section>
@@ -159,57 +260,31 @@
     <ul class="daftar">
       <li><b>Keluar dari kamar:</b> lemari berbungkus plastik, rak besi, kardus, laci warna, kasur hijau, cermin, rak bawah jendela, dan lemari kayu kecil di samping meja.</li>
       <li><b>Dipakai lagi:</b> meja, kursi Rexus, PC, monitor, mikrofon, softbox, dan webcam.</li>
-      <li><b>Barang simpanan:</b> lemari baru muat jauh lebih sedikit dari tumpukan sekarang. Pilah dulu dan siapkan tempat lain untuk kardus dan kasur.</li>
+      <li data-alt="t1"><b>Tempat simpan:</b> Tidak ada lemari baru. Lemari, kardus, laci, dan kasur harus pindah ke ruangan lain.</li>
+      <li data-alt="t2"><b>Tempat simpan:</b> Tidak ada lemari baru. Lemari, kardus, laci, dan kasur harus pindah ke ruangan lain.</li>
+      <li data-alt="t3"><b>Tempat simpan:</b> Hanya ada lemari rendah 120 cm. Lemari besar, kardus, laci, dan kasur harus pindah ke ruangan lain.</li>
+      <li data-alt="t4"><b>Tempat simpan:</b> Lima rak buku dan satu lemari tertutup. Buku dan pajangan memakai milikmu sendiri, jadi tidak masuk hitungan.</li>
+      <li data-alt="t5"><b>Tempat simpan:</b> Satu lemari tertutup dan lemari rendah 180 cm. Muatnya tetap lebih sedikit dari tumpukan sekarang, jadi pilah dulu.</li>
     </ul>
-  </section>
-
-  <section>
-    <h2>Yang perlu dibeli</h2>
-    <p>Tiap tombol membuka satu produk yang sudah dipilih dari rating dan jumlah terjualnya. Harga dicek 25 Desember 2026, belum termasuk ongkir dan tukang, dan bisa berubah. Harga tirai, lampu meja, lampu sorot, dan karpet sudah dipotong voucher.</p>
-    <div class="gulir"><table>
-      <thead><tr><th>Barang</th><th>Yang dipilih saat pesan</th><th>Harga</th><th>Tahap</th><th>Tautan</th></tr></thead>
-      <tbody>
-        <tr><td>Tirai gulung blackout</td><td>Lebar 175, tinggi 150 cm. Tulis kode warna YM65-01 (putih) di catatan. Ukur dulu jendelanya. Rating 4,9, terjual lebih dari 4 ribu.</td><td>Rp465.550</td><td>Pertama</td><td><a href="https://shopee.co.id/product/639185423/41923739796">Lihat tirai</a></td></tr>
-        <tr><td>Cat tembok hijau tua</td><td>Nippon Paint warna Great Seascape, pilih Vinilex Pro 4 kg. Cukup untuk dinding latar dua lapis. Dicampur setelah dipesan, jadi tidak bisa ditukar. Rating 4,9.</td><td>Rp201.000</td><td>Pertama</td><td><a href="https://shopee.co.id/product/349565746/20157932104">Lihat cat</a></td></tr>
-        <tr><td>Lemari tertutup 3 pintu</td><td>Informa Kiev, 120 x 45 x 180 cm, putih. Kedalaman 45 cm penting supaya tidak masuk gambar.</td><td>Rp2.599.000</td><td>Pertama</td><td><a href="https://www.ruparupa.com/p/informa-kiev-lemari-pakaian-metal-3-pintu-120x45x180-cm-putih.html">Lihat lemari</a></td></tr>
-        <tr><td>Panel kisi kayu</td><td>Kode 002 (Klasik), cokelat. Lebar 16 cm, panjang 2,9 m, beli 6 lalu dipotong. Rating 4,9, terjual lebih dari 10 ribu.</td><td>6 x Rp70.604</td><td>Kedua</td><td><a href="https://shopee.co.id/product/1336875149/27025992010">Lihat panel</a></td></tr>
-        <tr><td>Lampu LED strip</td><td>Pilih 5M. Warna diatur lewat remot, sudah termasuk adaptor. Minta tukang memotong dan menyambungnya jadi empat bagian. Rating 4,6.</td><td>Rp95.000</td><td>Kedua</td><td><a href="https://shopee.co.id/product/296908851/14843308652">Lihat LED</a></td></tr>
-        <tr><td>Rumah aluminium LED</td><td>Pilih 2010B-1m, beli 5. Penutup putih susunya membuat cahaya rata. Cocokkan lebarnya dengan LED lewat chat penjual. Rating 4,9.</td><td>5 x Rp36.900</td><td>Kedua</td><td><a href="https://shopee.co.id/product/1931043097/51218455468">Lihat rumah LED</a></td></tr>
-        <tr><td>Rak dinding</td><td>Warna Natural OAK, ukuran 60 x 20 x 4 cm, beli 2. Sudah termasuk siku dan sekrup. Rating 4,8, terjual lebih dari 10 ribu.</td><td>2 x Rp120.000</td><td>Kedua</td><td><a href="https://shopee.co.id/product/847796180/20840056652">Lihat rak</a></td></tr>
-        <tr><td>Lemari rendah tertutup</td><td>Warna Coklat pintu putih, ukuran 180 x 40 x 70 cm 4 pintu. Dibuat setelah dipesan, dikirim sudah dirakit. Rating 5,0, baru 32 terjual.</td><td>Rp2.042.500</td><td>Kedua</td><td><a href="https://shopee.co.id/product/849320671/43528825431">Lihat lemari</a></td></tr>
-        <tr><td>Lampu meja IKEA BARLAST</td><td>Putih, tinggi 31 cm. Siapkan bohlam warna hangat. Rating 4,9.</td><td>Rp71.578</td><td>Kedua</td><td><a href="https://shopee.co.id/product/1561682121/42006674627">Lihat lampu</a></td></tr>
-        <tr><td>Tanaman tiruan Selma</td><td>Sudah dengan pot putih, sekitar 28 cm. Rating 4,9.</td><td>Rp108.900</td><td>Kedua</td><td><a href="https://shopee.co.id/product/272588101/55407986969">Lihat tanaman</a></td></tr>
-        <tr><td>Lengan dinding untuk softbox</td><td>Selens WB-S180, hitam, 1,8 m. Bisa dipendekkan dan diputar menyusuri dinding. Tanyakan panjang terpendek dan beban maksimalnya dulu. Rating 4,8.</td><td>Rp336.200</td><td>Ketiga</td><td><a href="https://shopee.co.id/product/1730525490/48857785113">Lihat lengan</a></td></tr>
-        <tr><td>Lampu sorot plafon</td><td>Pilih 7W Hitam dan Cahaya Hangat 3500K. Kepalanya bisa diarahkan. Rating 4,9, terjual lebih dari 3 ribu.</td><td>Rp74.000</td><td>Ketiga</td><td><a href="https://shopee.co.id/product/1364064821/44156792923">Lihat lampu</a></td></tr>
-        <tr><td>Busa peredam suara</td><td>Model kotak 50 x 50 x 5 cm, beli 12 untuk luas yang sama dengan di tur. Warnanya hitam. Rating 5,0, baru 95 terjual.</td><td>12 x Rp40.000</td><td>Ketiga</td><td><a href="https://shopee.co.id/product/463225739/15566105824">Lihat busa</a></td></tr>
-        <tr><td>Lengan mikrofon jepit</td><td>Pilih KX035. Dijepit di meja sisi pintu, lewat bawah bingkai kamera. Rating 4,9, terjual lebih dari 4 ribu.</td><td>Rp118.500</td><td>Ketiga</td><td><a href="https://shopee.co.id/product/1396514752/26521101565">Lihat lengan</a></td></tr>
-        <tr><td>Karpet besar</td><td>Tren-D-rugs 160 x 210 cm, warna Dark Grey Gel Back. Rating 4,9, terjual lebih dari 5 ribu.</td><td>Rp440.300</td><td>Ketiga</td><td><a href="https://shopee.co.id/product/27749508/21603450040">Lihat karpet</a></td></tr>
-      </tbody>
-    </table></div>
-    <p><b>Perkiraan total: Rp7,9 juta.</b> Tahap pertama sekitar Rp3,3 juta, kedua Rp3,2 juta, ketiga Rp1,4 juta.</p>
-    <p><b>Versi hemat, sekitar Rp1,6 juta:</b> tirai, cat, panel kayu, LED dan rumahnya, serta dua rak. Latarnya sudah berubah total, tapi lemari dan kardus tetap harus dipindah.</p>
-    <p>Belum termasuk rol cat, lem panel, bohlam, dan kabel. Warna panel dan tanaman aslinya sedikit berbeda dari gambar di tur.</p>
-    <p>Kamera baru tidak masuk hitungan. Pakai webcam dulu, karena cahaya dan latar lebih terasa bedanya. Kalau nanti mau naik kelas, kamera mirrorless setara Sony ZV-E10 dengan lensa bawaan ada di kisaran Rp11 juta.</p>
   </section>
 
   <section>
     <h2>Urutan pengerjaan</h2>
     <ol class="langkah">
       <li>Foto dan ukur kamar, lalu kosongkan. Tambal lubang bekas cermin dan rak.</li>
-      <li>Cat dinding latar dua lapis. Dinding lain tetap putih supaya memantulkan cahaya.</li>
-      <li>Tarik kabel untuk LED, lampu sorot, dan softbox sebelum panel dipasang. Pakai tukang listrik untuk titik di plafon.</li>
-      <li>Pasang panel kayu, rak, LED, dan tirai blackout.</li>
-      <li>Masukkan lemari rendah, lemari tertutup, dan karpet.</li>
+      <li>Cat atau tempel dinding latar. Dinding lain tetap putih supaya memantulkan cahaya.</li>
+      <li>Tarik kabel lampu sebelum perabot masuk. Pakai tukang listrik untuk titik di plafon.</li>
+      <li>Pasang tirai blackout, lalu perabot dan lampu latar.</li>
       <li>Geser meja sampai tengahnya 1,1 m dari dinding jendela. Taruh PC di bawah meja.</li>
-      <li>Pasang kamera di tengah atas monitor dan softbox di lengan dinding, lalu rekam tes.</li>
-      <li>Kalau suara masih bergema, baru tambah panel peredam.</li>
+      <li>Pasang webcam di tengah atas monitor dan softbox di pojok jendela, lalu rekam tes.</li>
     </ol>
   </section>
   </div>
   <section>
-    <h2>Setelan kamera</h2>
+    <h2>Merekam dengan webcam</h2>
+    <p>Buka <b>Hasil video</b> di tur untuk melihat perkiraan gambarnya. Tombol <b>Apa adanya</b> menunjukkan gambar webcam tanpa diperbesar: pinggir kamar ikut terlihat. Gambar yang diperbesar 1,5 kali lebih rapi, tapi detailnya turun dari 1080p menjadi sekitar 720p.</p>
     <dl class="setelan">
-      <dt>Lebar gambar</dt><dd>Setara lensa 40 mm. Webcam biasanya lebih lebar, jadi perbesar di aplikasinya sampai hanya latar yang terlihat.</dd>
+      <dt>Lebar gambar</dt><dd>Tur ini memakai ukuran webcam umum, 78 derajat. Perbesar sekitar 1,5 kali di aplikasinya sampai hanya latar yang terlihat.</dd>
       <dt>Anti kedip</dt><dd>Pilih 50 Hz. Kalau pakai kamera, 25 fps dengan shutter 1/50.</dd>
       <dt>Warna</dt><dd>Kunci white balance di 5.500 K. Jangan otomatis.</dd>
       <dt>Terang</dt><dd>Kunci exposure setelah softbox menyala. Terangkan lampunya dulu sebelum menaikkan ISO.</dd>
@@ -232,6 +307,21 @@
 <template data-info="plastik" data-nama="Plastik hitam"><h3>Plastik hitam</h3><p>Mengilap, jadi memantulkan lampu sebagai bintik terang.</p></template>
 <template data-info="softbox" data-nama="Softbox"><h3>Softbox</h3><p>Posisinya sudah bagus. Di setup ideal tidak perlu dipindah.</p></template>
 <template data-info="lantai" data-nama="Lantai"><h3>Lantai keramik</h3><p>Memantulkan cahaya dan membuat suara bergema.</p></template>
+<template data-info="t-webcam" data-nama="Webcam"><h3>Webcam</h3><p>Di tengah atas monitor, setinggi mata, sekitar 1 m dari wajah. Buka Hasil video untuk melihat gambarnya.</p></template>
+<template data-info="t-stand" data-nama="Softbox"><h3>Softbox</h3><p>Softbox dan tiang yang sekarang, dipindah ke pojok jendela di belakang meja.</p></template>
+<template data-info="t1-latar" data-nama="Dinding biru"><h3>Dinding biru</h3><p>Biru tua membuat warna kulit lebih menonjol, dan catnya tidak mengilap.</p><a href="https://shopee.co.id/product/349565746/17621004335">Lihat cat</a></template>
+<template data-info="t1-lampu" data-nama="Lampu sorot"><h3>Lampu sorot</h3><p>Di lantai, tersembunyi di belakang kursi. Coba ganti warnanya di kotak saklar.</p><a href="https://shopee.co.id/product/29578263/1286136854">Lihat lampu</a></template>
+<template data-info="t1-pohon" data-nama="Pohon tiruan"><h3>Pohon tiruan</h3><p>Mengisi sisi kosong gambar tanpa perlu rak.</p><a href="https://shopee.co.id/product/4313778/5780806340">Lihat pohon</a></template>
+<template data-info="t2-latar" data-nama="Dinding gelap"><h3>Dinding gelap</h3><p>Abu kehitaman supaya warna lampu lebih terlihat.</p><a href="https://shopee.co.id/product/349565746/16723034117">Lihat cat</a></template>
+<template data-info="t2-busa" data-nama="Busa peredam"><h3>Busa peredam</h3><p>Jadi pola latar sekaligus mengurangi gema.</p><a href="https://shopee.co.id/product/463225739/15566105824">Lihat busa</a></template>
+<template data-info="t2-neon" data-nama="Lampu berdiri"><h3>Lampu berdiri</h3><p>Dua lampu 120 cm. Coba ganti warnanya di kotak saklar.</p><a href="https://shopee.co.id/product/1560356429/50455378315">Lihat lampu</a></template>
+<template data-info="t2-hexagon" data-nama="Lampu hexagon"><h3>Lampu hexagon</h3><p>Tiga lampu tempel di sudut gambar.</p><a href="https://shopee.co.id/product/3002893/23820081894">Lihat lampu</a></template>
+<template data-info="t3-latar" data-nama="Bata putih"><h3>Bata putih</h3><p>Lembaran busa bermotif bata, tinggal tempel ke dinding.</p><a href="https://shopee.co.id/product/521149963/20395561007">Lihat bata</a></template>
+<template data-info="t3-lampu" data-nama="Lampu lantai"><h3>Lampu lantai</h3><p>Diarahkan ke dinding supaya tekstur bata terlihat.</p><a href="https://shopee.co.id/product/264302742/42271824812">Lihat lampu</a></template>
+<template data-info="t3-rak" data-nama="Rak dinding"><h3>Rak dinding</h3><p>Dua rak 60 cm. Isi sedikit saja: beberapa buku, tanaman, satu barang khasmu.</p><a href="https://shopee.co.id/product/847796180/20840056652">Lihat rak</a></template>
+<template data-info="t4-latar" data-nama="Dinding abu krem"><h3>Dinding abu krem</h3><p>Warna netral supaya buku yang menonjol.</p><a href="https://shopee.co.id/product/349565746/23959717722">Lihat cat</a></template>
+<template data-info="t4-rak" data-nama="Rak buku"><h3>Rak buku</h3><p>Lima rak berjajar, lebar 2 m. Sisakan beberapa kotak kosong supaya tidak ramai.</p><a href="https://shopee.co.id/product/24644018/24553854354">Lihat rak buku</a></template>
+<template data-info="t4-led" data-nama="LED atas rak"><h3>LED atas rak</h3><p>Menyinari dinding di atas rak.</p><a href="https://shopee.co.id/product/296908851/14843308652">Lihat LED</a></template>
 <template data-info="t-latar" data-nama="Dinding latar"><h3>Dinding latar</h3><p>Dicat hijau tua matte. Warna gelap membuat wajah lebih menonjol dan tidak memantulkan lampu.</p><a href="https://shopee.co.id/product/349565746/20157932104">Lihat cat</a></template>
 <template data-info="t-panel" data-nama="Panel kayu"><h3>Panel kayu</h3><p>Garis tegaknya memberi tekstur di belakangmu. Lampu LED di tepinya membuat garis itu terlihat.</p><a href="https://shopee.co.id/product/1336875149/27025992010">Lihat panel</a></template>
 <template data-info="t-rak" data-nama="Rak dan LED"><h3>Rak dan LED</h3><p>Dua rak 60 cm dengan LED di bawahnya. Isi sedikit saja: beberapa buku, tanaman, satu barang khasmu.</p><a href="https://shopee.co.id/product/847796180/20840056652">Lihat rak</a></template>
@@ -242,8 +332,7 @@
 <template data-info="t-peredam" data-nama="Peredam suara"><h3>Peredam suara</h3><p>Menahan gema dari dinding di depanmu. Bisa dipasang paling akhir.</p><a href="https://shopee.co.id/product/463225739/15566105824">Lihat busa</a></template>
 <template data-info="t-sorot" data-nama="Lampu sorot"><h3>Lampu sorot</h3><p>Menyorot rambut dan bahu dari belakang supaya badan terpisah dari latar.</p><a href="https://shopee.co.id/product/1364064821/44156792923">Lihat lampu</a></template>
 <template data-info="t-karpet" data-nama="Karpet"><h3>Karpet</h3><p>Menutup keramik yang memantulkan suara dan cahaya.</p><a href="https://shopee.co.id/product/27749508/21603450040">Lihat karpet</a></template>
-<template data-info="t-kamera" data-nama="Kamera"><h3>Kamera</h3><p>Tepat di tengah atas monitor, setinggi mata, sekitar 1 m dari wajah. Webcam kamu bisa dipakai dulu.</p></template>
-<script type="module" src="js/tur.js?v=2"></script>
-<script>{const tur=document.getElementById('tur'),ke=(m)=>{document.querySelector('[data-mode-ke='+m+']').click();tur.scrollIntoView({behavior:'smooth'})};document.getElementById('banding').onclick=()=>ke('now');for(const b of document.querySelectorAll('[data-rencana]'))b.onclick=()=>ke(b.dataset.rencana);const isi=()=>{const t=tur.dataset.mode==='total';for(const d of document.querySelectorAll('[data-untuk]'))d.hidden=(d.dataset.untuk==='total')!==t};new MutationObserver(isi).observe(tur,{attributes:true,attributeFilter:['data-mode']});isi()}</script>
+<script type="module" src="js/tur.js?v=3"></script>
+<script>{const tur=document.getElementById('tur'),ke=(m)=>{if(/^t\d$/.test(m)){const p=document.getElementById('alt');p.value=m;p.dispatchEvent(new Event('change'))}else document.querySelector('[data-mode-ke='+m+']').click();tur.scrollIntoView({behavior:'smooth'})};document.getElementById('banding').onclick=()=>ke('now');for(const b of document.querySelectorAll('[data-rencana]'))b.onclick=()=>ke(b.dataset.rencana);const isi=()=>{const t=tur.dataset.mode==='total';for(const e of document.querySelectorAll('[data-alt]'))if(e!==tur)e.toggleAttribute('hidden',!e.dataset.alt.split(' ').includes(tur.dataset.alt));for(const d of document.querySelectorAll('[data-untuk]'))d.hidden=(d.dataset.untuk==='total')!==t};new MutationObserver(isi).observe(tur,{attributes:true,attributeFilter:['data-mode','data-alt']});isi()}</script>
 </body>
 </html>
