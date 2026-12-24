@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio YouTube Lantai 2: Tur 3D dan Rencana Cahaya</title>
+<meta name="description" content="Tur 3D kamar studio YouTube di lantai 2: bandingkan kondisi sekarang dengan setup ideal, nyalakan tiap lampu, dan lihat daftar barang yang perlu dibeli.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://studio.mcsyauqi.com/">
+<meta property="og:title" content="Studio YouTube Lantai 2: Tur 3D dan Rencana Cahaya">
+<meta property="og:image" content="https://studio.mcsyauqi.com/gambar/bagikan.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1a16'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='6' fill='none' stroke='%236b93ff' stroke-width='2.4' transform='rotate(-24 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='6' fill='none' stroke='%2331ddb0' stroke-width='3' transform='rotate(24 16 16)'/%3E%3C/svg%3E">
+<link rel="preload" href="font/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="gaya.css?v=1">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" } }</script>
+</head>
+<body>
+<header>
+  <h1>Studio YouTube lantai 2</h1>
+  <p>Coba setupnya di sini dulu sebelum geser barang. Nyalakan dan matikan lampunya, lalu lihat hasilnya dari kamera.</p>
+</header>
+
+<section id="tur" data-mode="ideal" data-view="pintu" aria-label="Tur 3D kamar studio">
+  <div id="layar"></div>
+  <div id="titik"></div>
+  <div id="bingkai" aria-hidden="true"><span>Yang terekam kamera</span></div>
+  <div id="atas">
+    <div class="pilih" role="group" aria-label="Keadaan kamar"><button type="button" data-mode-ke="now" aria-pressed="false">Sekarang</button><button type="button" data-mode-ke="ideal" aria-pressed="true">Setup ideal</button></div>
+    <div id="lampu" role="group" aria-label="Saklar lampu"></div>
+  </div>
+  <div id="bawah" class="pilih" role="group" aria-label="Sudut pandang"><button type="button" data-lihat="pintu" aria-pressed="true">Pintu</button><button type="button" data-lihat="jendela" aria-pressed="false">Jendela</button><button type="button" data-lihat="kursi" aria-pressed="false">Kursi</button><button type="button" data-lihat="kamera" aria-pressed="false">Kamera</button><button type="button" data-lihat="atas" aria-pressed="false">Dari atas</button></div>
+  <p id="petunjuk">Seret untuk menoleh, klik lantai untuk jalan</p>
+  <div id="kartu" hidden><button id="tutup" type="button" aria-label="Tutup">&times;</button><div id="isi-kartu"></div></div>
+  <p id="tunggu">Menyiapkan kamar...</p>
+</section>
+
+<main>
+  <section>
+    <h2>Setupnya cuma 3 cahaya</h2>
+    <p class="besar">Softbox tetap di tempatnya sekarang. Yang ditambah hanya papan putih, satu lampu kecil, dan kain untuk menutup lemari.</p>
+    <div class="dua">
+      <figure>
+        <svg viewBox="-14 -34 860 830" role="img" aria-label="Denah kamar dari atas: jendela di atas, meja dan kamera di kanan, kursi di tengah, kain latar di kiri, softbox di dekat pintu">
+          <rect x="-7" y="-7" width="845" height="760" fill="#161a19" stroke="#c7c7c7" stroke-width="10"/>
+          <rect x="386" y="-12" width="395" height="12" fill="#31ddb0"/><text x="583" y="-20" text-anchor="middle">Jendela, tirai ditutup</text>
+          <path d="M770 228L146 -4V508Z" fill="#6b93ff" opacity=".16"/>
+          <path d="M765 424L627 540L452 244L508 200Z" fill="#fff3cf" opacity=".22"/>
+          <path d="M188 90L146 40V360Z" fill="#ff9d3a" opacity=".45"/>
+          <rect x="2" y="2" width="102" height="322" fill="#2b3230"/><text x="53" y="150" text-anchor="middle">Lemari,</text><text x="53" y="174" text-anchor="middle">kardus</text>
+          <rect x="2" y="378" width="112" height="98" fill="#2b3230"/><text x="58" y="433" text-anchor="middle">Laci</text>
+          <path d="M146 3V490" stroke="#6b93ff" stroke-width="11"/><text transform="translate(178 420) rotate(-90)">Kain latar</text>
+          <rect x="4" y="500" width="340" height="245" rx="10" fill="#1d5f42"/><text x="174" y="630" text-anchor="middle">Kasur</text>
+          <rect x="615" y="20" width="213" height="390" fill="#2b3230"/><text x="722" y="330" text-anchor="middle">Meja</text>
+          <rect x="780" y="50" width="12" height="193" fill="#c7c7c7"/>
+          <rect x="766" y="214" width="16" height="26" rx="3" fill="#6b93ff"/><text x="742" y="233" text-anchor="end" class="t">Kamera</text>
+          <circle cx="480" cy="222" r="33" fill="#c7c7c7"/><path d="M513 222h24m-9-8l9 8l-9 8" stroke="#c7c7c7" stroke-width="4" fill="none"/><text x="480" y="286" text-anchor="middle" class="t">Kamu</text>
+          <g transform="translate(696 482) rotate(-41)"><rect x="-90" y="-9" width="180" height="18" fill="#fff3cf"/></g><circle cx="760" cy="552" r="12" fill="#c7c7c7"/><text x="722" y="598" text-anchor="middle" class="t">Softbox</text>
+          <rect x="488" y="44" width="234" height="8" fill="#fff"/><text x="478" y="54" text-anchor="end" class="t">Papan putih</text>
+          <circle cx="188" cy="90" r="13" fill="#ff9d3a"/><text x="210" y="112" class="t">Lampu kecil</text>
+          <path d="M584 751H818" stroke="#161a19" stroke-width="12"/><text x="701" y="735" text-anchor="middle">Pintu</text>
+        </svg>
+        <figcaption>Kamar sekitar 3,2 x 2,9 m, plafon 3 m. Area biru adalah yang terlihat kamera.</figcaption>
+      </figure>
+      <dl>
+        <dt>Softbox, lampu utama</dt><dd>Arahkan ke wajah dari serong depan, tengahnya sekitar 1,8 m, jarak ke wajah sekitar 1,3 m. Pakai bohlam putih netral 5.500 K.</dd>
+        <dt>Papan putih, pelembut bayangan</dt><dd>Berdirikan di rak bawah jendela. Cahaya softbox memantul ke sisi wajah yang gelap. Tidak perlu lampu atau tiang tambahan.</dd>
+        <dt>Lampu kecil, pemberi kedalaman</dt><dd>Taruh di lantai dekat jendela, arahkan ke kain. Warna hangat membuat latar terpisah dari badan.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>Yang mengganggu di kondisi sekarang</h2>
+    <ul class="daftar">
+      <li><b>Cahaya jendela berubah terus.</b> Pagi, siang, dan mendung menghasilkan warna video yang berbeda.</li>
+      <li><b>Dua kaca kecil di atas jendela tidak tertutup tirai.</b> Cahayanya tetap masuk walau tirai diturunkan.</li>
+      <li><b>Plastik hitam, cermin, dan lantai keramik memantulkan lampu.</b> Hasilnya bintik terang di video.</li>
+      <li><b>Lemari dan kardus ada tepat di belakang kursi.</b> Itu yang terekam kalau kamera di atas monitor.</li>
+    </ul>
+    <button class="ajak" type="button" id="banding">Lihat kondisi sekarang di tur</button>
+  </section>
+
+  <section id="belanja">
+    <h2>Yang perlu dibeli</h2>
+    <p>Softbox, webcam, mikrofon, dan tirai motif bulu terlihat di foto kamarmu, jadi tidak masuk daftar. Tiap tombol membuka pencarian Shopee dengan kata kunci yang pas. Harga tidak dicantumkan karena berubah-ubah.</p>
+    <div class="gulir"><table>
+      <thead><tr><th>Barang</th><th>Patokan memilih</th><th>Urutan beli</th><th>Shopee</th></tr></thead>
+      <tbody>
+        <tr><td>Kain gorden blackout polos</td><td>Abu tua atau biru tua, tidak mengilap. Lebar jadi 2 m, tinggi 2,9 m. Kalau bergelombang, beli kain selebar 3 sampai 4 m.</td><td>Pertama</td><td><a href="https://shopee.co.id/search?keyword=gorden%20blackout%20polos%20tinggi%20300%20cm">Cari kain</a></td></tr>
+        <tr><td>Rel gorden pasang plafon</td><td>Panjang 2 m, lengkap dengan roda dan sekrup. Pastikan bisa dipasang di plafon.</td><td>Pertama</td><td><a href="https://shopee.co.id/search?keyword=rel%20gorden%20plafon%202%20meter%20set">Cari rel</a></td></tr>
+        <tr><td>Papan styrofoam atau PVC putih</td><td>Sekitar 60 x 90 cm, putih doff. Toko alat tulis biasanya juga punya.</td><td>Pertama</td><td><a href="https://shopee.co.id/search?keyword=pvc%20foam%20board%20putih%2060x90">Cari papan</a></td></tr>
+        <tr><td>Penutup kaca jendela</td><td>Stiker atau lapisan blackout untuk dua kaca atas, masing-masing sekitar 75 x 18 cm. Karton hitam tebal juga bisa.</td><td>Pertama</td><td><a href="https://shopee.co.id/search?keyword=stiker%20kaca%20blackout%20hitam">Cari penutup</a></td></tr>
+        <tr><td>Bohlam RGB dan dudukannya</td><td>Ulir E27, warna dan terang bisa diatur, plus dudukan lampu lantai kecil.</td><td>Kedua</td><td><a href="https://shopee.co.id/search?keyword=lampu%20sorot%20lantai%20RGB%20uplight%20E27">Cari lampu</a></td></tr>
+        <tr><td>Karpet abu tua</td><td>Sekitar 120 x 160 cm, bulu pendek supaya roda kursi tetap jalan. Mengurangi pantulan dan gema.</td><td>Kedua</td><td><a href="https://shopee.co.id/search?keyword=karpet%20polos%20abu%20tua%20120x160%20bulu%20pendek">Cari karpet</a></td></tr>
+      </tbody>
+    </table></div>
+    <p>Kalau mau mulai semurah mungkin, beli papan putih dan penutup kaca dulu. Dua barang itu sudah membuat wajah lebih rata dan cahaya tidak berubah.</p>
+  </section>
+
+  <section>
+    <h2>Urutan memasang</h2>
+    <ol class="langkah">
+      <li>Tutup dua kaca kecil, lalu turunkan tirai sampai bawah. Kalau siang masih tembus, tambah lapisan blackout di belakang tirai.</li>
+      <li>Lepas cermin di samping jendela atau tutup dengan kain.</li>
+      <li>Pasang rel sekitar 55 cm dari dinding lemari, lalu gantung kainnya sampai lantai.</li>
+      <li>Putar kursi menghadap monitor. Pasang webcam di ujung monitor yang dekat pintu, setinggi mata.</li>
+      <li>Nyalakan softbox, taruh papan putih di rak, lalu rekam 30 detik.</li>
+      <li>Tambahkan lampu kecil di belakang. Matikan lampu plafon saat merekam.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Setelan kamera</h2>
+    <dl class="setelan">
+      <dt>Lebar gambar</dt><dd>Setara lensa 40 mm. Webcam biasanya lebih lebar, jadi perbesar di aplikasinya sampai tepi kain tidak terlihat.</dd>
+      <dt>Anti kedip</dt><dd>Pilih 50 Hz. Kalau pakai kamera, 25 fps dengan shutter 1/50.</dd>
+      <dt>Warna</dt><dd>Kunci white balance di 5.500 K. Jangan otomatis.</dd>
+      <dt>Terang</dt><dd>Kunci exposure setelah softbox menyala. Terangkan lampunya dulu sebelum menaikkan ISO.</dd>
+      <dt>Suara</dt><dd>Mikrofon 15 sampai 20 cm dari mulut, di luar gambar. Kain, karpet, dan kasur membantu meredam gema.</dd>
+    </dl>
+  </section>
+</main>
+<footer><p>Model 3D dibuat dari denah arsitek dan foto kamar. Posisi barang dan sebaran cahaya adalah perkiraan, jadi tetap rekam tes sebelum memasang permanen.</p><p><a href="https://tanyaproperti.com/jasa-desain-rumah-3d">Lihat tur 3D seluruh rumah</a></p></footer>
+
+<template data-info="utama" data-nama="Softbox"><h3>Softbox</h3><p>Lampu utama. Tetap di tempatnya sekarang, tinggal arahkan ke wajah. Pakai bohlam putih netral 5.500 K.</p><p><b>Sudah kamu punya.</b></p></template>
+<template data-info="papan" data-nama="Papan putih"><h3>Papan putih</h3><p>Berdiri di rak bawah jendela. Memantulkan cahaya softbox ke sisi wajah yang gelap.</p><a href="https://shopee.co.id/search?keyword=pvc%20foam%20board%20putih%2060x90">Cari di Shopee</a></template>
+<template data-info="latar" data-nama="Lampu latar"><h3>Lampu latar</h3><p>Lampu kecil di lantai yang menyorot kain. Coba ganti warnanya di kotak saklar.</p><a href="https://shopee.co.id/search?keyword=lampu%20sorot%20lantai%20RGB%20uplight%20E27">Cari di Shopee</a></template>
+<template data-info="kain" data-nama="Kain latar"><h3>Kain latar</h3><p>Menutup lemari, kardus, dan laci. Barang tetap bisa diambil dengan menggeser kain. Pilih yang tidak mengilap.</p><a href="https://shopee.co.id/search?keyword=gorden%20blackout%20polos%20tinggi%20300%20cm">Cari di Shopee</a></template>
+<template data-info="tirai" data-nama="Tirai"><h3>Tirai jendela</h3><p>Tirai lama diturunkan penuh. Dua kaca kecil di atasnya ditutup supaya cahaya siang tidak masuk.</p><a href="https://shopee.co.id/search?keyword=stiker%20kaca%20blackout%20hitam">Cari di Shopee</a></template>
+<template data-info="kamera" data-nama="Webcam"><h3>Webcam</h3><p>Di ujung monitor yang dekat pintu, setinggi mata. Dari sini kain menutup seluruh latar.</p><p><b>Sudah kamu punya.</b></p></template>
+<template data-info="karpet" data-nama="Karpet"><h3>Karpet</h3><p>Mengurangi pantulan lantai dan gema suara. Bisa dibeli belakangan.</p><a href="https://shopee.co.id/search?keyword=karpet%20polos%20abu%20tua%20120x160%20bulu%20pendek">Cari di Shopee</a></template>
+<template data-info="jendela" data-nama="Jendela"><h3>Jendela</h3><p>Terang dan warnanya berubah sepanjang hari, jadi video sulit konsisten.</p></template>
+<template data-info="cermin" data-nama="Cermin"><h3>Cermin</h3><p>Ikut masuk gambar dan memantulkan lampu. Lepas atau tutup saat merekam.</p></template>
+<template data-info="kardus" data-nama="Kardus"><h3>Kardus</h3><p>Tepat di belakang kursi, jadi terekam kamera. Cukup ditutup kain, tidak perlu dipindah.</p></template>
+<template data-info="plastik" data-nama="Plastik hitam"><h3>Plastik hitam</h3><p>Mengilap, jadi memantulkan lampu sebagai bintik terang.</p></template>
+<template data-info="softbox" data-nama="Softbox"><h3>Softbox</h3><p>Posisinya sudah bagus. Di setup ideal tidak perlu dipindah.</p></template>
+<template data-info="lantai" data-nama="Lantai"><h3>Lantai keramik</h3><p>Memantulkan cahaya dan membuat suara bergema.</p></template>
+<script type="module" src="js/tur.js?v=1"></script>
+<script>document.getElementById('banding').onclick=()=>{document.querySelector('[data-mode-ke=now]').click();document.getElementById('tur').scrollIntoView({behavior:'smooth'})}</script>
+</body>
+</html>
